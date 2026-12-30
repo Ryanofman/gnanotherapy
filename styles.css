@@ -309,11 +309,11 @@ select{appearance:none;font:inherit;color:var(--ink);border:1px solid var(--line
 :root{
   --bg:#f7f9f6;--surface:#fff;--band:#edf2ee;--ink:#183330;--muted:#526962;--line:#d4dfd8;
   --accent:#246554;--accent-ink:#fff;
-  --night:#071e24;--night-ink:#eef4e7;--night-muted:#b2c9c4;--night-accent:#c6e4a5;--night-line:#34534f;
+  --night:#0b2132;--night-ink:#eaf1f7;--night-muted:#aec4d4;--night-accent:#c6e4a5;--night-line:#2e4c66;
   --shadow:0 16px 48px color-mix(in srgb,var(--ink) 5%,transparent);
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2225;--surface:#142d2e;--band:#10292b;--ink:#e4eee4;--muted:#acc1b9;--line:#294543;--accent:#b2d794;--accent-ink:#102a25}}
-:root[data-theme="dark"]{--bg:#0d2225;--surface:#142d2e;--band:#10292b;--ink:#e4eee4;--muted:#acc1b9;--line:#294543;--accent:#b2d794;--accent-ink:#102a25}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1f2d;--surface:#15293a;--band:#122434;--ink:#e6edf3;--muted:#a6bccd;--line:#274054;--accent:#b2d794;--accent-ink:#0c2030}}
+:root[data-theme="dark"]{--bg:#0e1f2d;--surface:#15293a;--band:#122434;--ink:#e6edf3;--muted:#a6bccd;--line:#274054;--accent:#b2d794;--accent-ink:#0c2030}
 .wrap{max-width:1280px;padding-inline:clamp(24px,4vw,64px)}
 h1,h2,h3{text-wrap:balance;letter-spacing:-.035em}
 h2{font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.08}
@@ -444,8 +444,8 @@ footer .brand{color:var(--ink)}
 
 /* Research-led layouts and an explicit product explanation. */
 :root{--map-cell:#3e927b;--research-bg:#eaf0f5;--research-ink:#223a50;--research-accent:#405d7c;--research-line:#cbd8e3;--research-surface:#ffffff;--research-muted:#51677e;--research-band:#dde6ef}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--map-cell:#83c4ac;--research-bg:#162b39;--research-ink:#e4edf4;--research-accent:#aac4df;--research-line:#314d61;--research-surface:#1e3647;--research-muted:#9fb6c8;--research-band:#11212d}}
-:root[data-theme="dark"]{--map-cell:#83c4ac;--research-bg:#162b39;--research-ink:#e4edf4;--research-accent:#aac4df;--research-line:#314d61;--research-surface:#1e3647;--research-muted:#9fb6c8;--research-band:#11212d}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--map-cell:#83c4ac;--research-bg:#102a2a;--research-ink:#e4eee8;--research-accent:#9fd4c4;--research-line:#2a4a46;--research-surface:#163432;--research-muted:#a8c3bb;--research-band:#0d2423}}
+:root[data-theme="dark"]{--map-cell:#83c4ac;--research-bg:#102a2a;--research-ink:#e4eee8;--research-accent:#9fd4c4;--research-line:#2a4a46;--research-surface:#163432;--research-muted:#a8c3bb;--research-band:#0d2423}
 .hero h1{font-size:clamp(3.4rem,5.1vw,4.6rem);line-height:1.03}
 .hero .lede{font-size:1.02rem;line-height:1.8;max-width:46ch}
 .hero-copy{gap:25px}
@@ -554,3 +554,30 @@ footer .brand{color:var(--ink)}
 [data-theme="dark"] .theme-toggle .t-sun{display:block}
 [data-theme="dark"] .theme-toggle .t-moon{display:none}
 @media(max-width:600px){.theme-toggle{padding:0;gap:0;min-width:42px;min-height:42px;justify-content:center}.theme-toggle .t-label{display:none}}
+
+/* Names the Treg as the yield of the two converging arrows. */
+.map-note{font:400 13px 'IBM Plex Mono',monospace;fill:var(--muted)}
+@media(max-width:600px){.map-note{font-size:19px}}
+
+/* Hero rhythm. Earlier sections set .hero-copy's gap three times and .hero h1's
+   size four times as the design evolved; this block is the single source of truth
+   for the hero's vertical spacing and measure.
+   Two fixes: spacing is graded rather than uniform, so the eyebrow reads as a label
+   on the headline and the closing note as an aside set apart from it; and the lede
+   and note share one measure, giving the block a single right edge instead of the
+   five it had. The headline stays the widest element, anchoring the column. */
+.hero-copy{--hero-measure:min(100%,400px);gap:0}
+.hero-copy > h1{margin-top:16px}
+.hero-copy > .lede{margin-top:26px;max-width:var(--hero-measure)}
+.hero-copy > .actions{margin-top:32px}
+.hero-copy > .hero-note{margin-top:36px;max-width:var(--hero-measure);border-left-color:var(--night-accent)}
+/* Between 601 and 900 the hero stacks into a wider single column, so the measure
+   opens up: at 400px the lede looked pinched under a headline half again as wide. */
+@media(min-width:601px) and (max-width:900px){.hero-copy{--hero-measure:min(100%,480px)}}
+@media(max-width:600px){
+  .hero-copy{--hero-measure:100%}
+  .hero-copy > h1{margin-top:14px}
+  .hero-copy > .lede{margin-top:20px}
+  .hero-copy > .actions{margin-top:28px}
+  .hero-copy > .hero-note{margin-top:30px}
+}

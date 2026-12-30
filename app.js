@@ -34,7 +34,7 @@
 
   var stages = {
     delivery: ['Delivery', 'CD2', 'Deliver IL-2 to CD2-bearing immune cells', 'Antibody-decorated nanoparticles carry IL-2 to T cells and NK cells. The intended formulation uses PLGA particles and a humanized anti-CD2 antibody.', 'Antibody qualification and reproducible formulation are part of the proposed development work.'],
-    support: ['Cellular support', 'Treg', 'Engage the cells that support regulation', 'Specialized NK cells provide local TGF-β that supports induced Tregs. GN seeks to use this interaction to sustain a regulatory response.', 'Published preclinical evidence supports the mechanism. Durable benefit in patients has not been established.'],
+    support: ['Cellular support', 'Treg', 'Engage the cells that support regulation', 'Specialized NK cells provide local TGF-β that supports induced Tregs. Because the particles carry IL-2 only, that TGF-β comes from the patient’s own cells rather than from an administered dose of a cytokine whose toxicity has limited its use.', 'Published preclinical evidence supports the mechanism. Durable benefit in patients has not been established.'],
     specificity: ['Disease direction', 'SLE', 'Pair regulation with lupus-associated peptides', 'Separate histone peptide-loaded nanoparticles are proposed to direct the regulatory response toward lupus-associated antigens.', 'Lupus antigen specificity and the performance of the dual-nanoparticle combination remain to be established.']
   };
   var stageButtons = document.querySelectorAll('[data-stage]');
