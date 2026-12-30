@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | General Nanotherapeutics</title>
+<meta name="description" content="Contact General Nanotherapeutics LLC to learn more about our mission and work, or for general business inquiries.">
+<meta property="og:title" content="Contact | General Nanotherapeutics">
+<meta property="og:description" content="Contact General Nanotherapeutics LLC to learn more about our mission and work, or for general business inquiries.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/scope.jpeg">
+<meta name="theme-color" content="#0A6F6B">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="General Nanotherapeutics LLC, home">
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><mask id="gn-mark"><rect width="32" height="32" fill="#fff"/><circle cx="20.2" cy="16" r="11.4" fill="#000"/></mask><circle cx="16" cy="16" r="15" fill="var(--accent)" mask="url(#gn-mark)"/><circle cx="19.4" cy="16" r="4.4" fill="var(--accent)"/></svg>
+      <span class="wm"><b>General Nanotherapeutics</b><span>LLC</span></span>
+    </a>
+    <button class="menu" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="platform.html">Platform</a>
+      <a href="technology.html">Technology</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="on">Contact Us</a>
+      <a class="btn" href="platform.html#figure">See Our Work</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="pagehead">
+    <div class="wrap">
+      <span class="eyebrow">Contact us</span>
+      <h1>Together, we can build a <em>better future</em>.</h1>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap contact">
+      <div class="left">
+        <p class="lede">Contact us to learn more about our mission and work, or for general business inquiries.</p>
+        <div class="mail">
+          <code id="email-text">gnanotherapy@gmail.com</code>
+          <button class="copy" id="copy-email" type="button">Copy</button>
+        </div>
+      </div>
+      <form id="contact-form" novalidate>
+        <div class="row">
+          <label for="first-name">First Name <input id="first-name" name="firstName" autocomplete="given-name" required></label>
+          <label for="last-name">Last Name <input id="last-name" name="lastName" autocomplete="family-name" required></label>
+        </div>
+        <label for="email">Email <input id="email" name="email" type="email" autocomplete="email" required></label>
+        <label for="message">Message <textarea id="message" name="message" required></textarea></label>
+        <button class="btn" type="submit">Send</button>
+        <p class="status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="who">
+        <a class="brand" href="index.html" aria-label="General Nanotherapeutics LLC, home">
+          <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><mask id="gn-mark-foot"><rect width="32" height="32" fill="#fff"/><circle cx="20.2" cy="16" r="11.4" fill="#000"/></mask><circle cx="16" cy="16" r="15" fill="var(--accent)" mask="url(#gn-mark-foot)"/><circle cx="19.4" cy="16" r="4.4" fill="var(--accent)"/></svg>
+          <span class="wm"><b>General Nanotherapeutics</b><span>LLC</span></span>
+        </a>
+        <span style="font-family:var(--mono);font-size:.9rem;color:var(--muted);user-select:all">Gnanotherapy@gmail.com</span>
+      </div>
+      <div>
+        <h4>Our Work</h4>
+        <ul>
+          <li><a href="platform.html">Platform</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="platform.html#figure">Read More</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a></li>
+          <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">&copy; <span id="year">2026</span> General Nanotherapeutics LLC</p>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
