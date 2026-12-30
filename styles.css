@@ -443,9 +443,9 @@ footer .brand{color:var(--ink)}
 @media(max-width:480px){.hero h1{font-size:clamp(3.2rem,13.5vw,4rem)}}
 
 /* Research-led layouts and an explicit product explanation. */
-:root{--map-cell:#3e927b;--research-bg:#eaf0f5;--research-ink:#223a50;--research-accent:#405d7c;--research-line:#cbd8e3}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--map-cell:#83c4ac;--research-bg:#162b39;--research-ink:#e4edf4;--research-accent:#aac4df;--research-line:#314d61}}
-:root[data-theme="dark"]{--map-cell:#83c4ac;--research-bg:#162b39;--research-ink:#e4edf4;--research-accent:#aac4df;--research-line:#314d61}
+:root{--map-cell:#3e927b;--research-bg:#eaf0f5;--research-ink:#223a50;--research-accent:#405d7c;--research-line:#cbd8e3;--research-surface:#ffffff;--research-muted:#51677e;--research-band:#dde6ef}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--map-cell:#83c4ac;--research-bg:#162b39;--research-ink:#e4edf4;--research-accent:#aac4df;--research-line:#314d61;--research-surface:#1e3647;--research-muted:#9fb6c8;--research-band:#11212d}}
+:root[data-theme="dark"]{--map-cell:#83c4ac;--research-bg:#162b39;--research-ink:#e4edf4;--research-accent:#aac4df;--research-line:#314d61;--research-surface:#1e3647;--research-muted:#9fb6c8;--research-band:#11212d}
 .hero h1{font-size:clamp(3.4rem,5.1vw,4.6rem);line-height:1.03}
 .hero .lede{font-size:1.02rem;line-height:1.8;max-width:46ch}
 .hero-copy{gap:25px}
@@ -529,3 +529,10 @@ footer .brand{color:var(--ink)}
 .paper-citation,.paper-meta{font-size:.75rem}
 .science-art figcaption{font-size:.75rem}
 @media(max-width:600px){.map-label{font-size:26px}.mechanism-map figcaption{font-size:.75rem}.facts small{font-size:.75rem}.hero .eyebrow{font-size:.75rem}}
+
+/* Cool counterpoint band: breaks up consecutive green sections in both themes.
+   Remaps the ground tokens locally so descendants inherit; accent stays brand green. */
+.band.cool{background:var(--research-bg);color:var(--research-ink);
+  --bg:var(--research-bg);--ink:var(--research-ink);--muted:var(--research-muted);
+  --line:var(--research-line);--surface:var(--research-surface);--band:var(--research-band)}
+.band.cool .tag,.band.cool .role{color:var(--research-muted)}
