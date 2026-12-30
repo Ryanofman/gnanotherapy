@@ -8,6 +8,27 @@
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
   }
+  // Theme. Light is the default; the inline head script applies a stored dark
+  // choice before first paint. The button stays hidden without JavaScript.
+  var themeBtn = document.getElementById('theme-btn');
+  if (themeBtn) {
+    var root = document.documentElement;
+    var label = themeBtn.querySelector('.t-label');
+    function paintTheme() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      if (label) label.textContent = dark ? 'Light' : 'Dark';
+    }
+    themeBtn.hidden = false;
+    paintTheme();
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('gn-theme', next); } catch (e) {}
+      paintTheme();
+    });
+  }
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
